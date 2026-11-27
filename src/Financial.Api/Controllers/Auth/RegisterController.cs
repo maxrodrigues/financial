@@ -8,6 +8,7 @@ namespace Financial.Api.Controllers.Auth;
 [ApiController]
 public class RegisterController(AppDBContext context) : ControllerBase
 {
+    [HttpPost("v1/api/auth/[controller]")]
     public async Task<ActionResult> Register([FromBody] RegisterRequest request)
     {
         var password = request.Password;
