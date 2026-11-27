@@ -1,4 +1,4 @@
-﻿namespace Financial.Api.Requests;
+﻿namespace Financial.Api.Requests.Auth;
 
 public class RegisterRequest
 {

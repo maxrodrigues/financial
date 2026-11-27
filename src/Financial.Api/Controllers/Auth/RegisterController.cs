@@ -1,6 +1,7 @@
 ﻿using Financial.Api.Data;
 using Financial.Api.Models;
 using Financial.Api.Requests;
+using Financial.Api.Requests.Auth;
 using Financial.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
