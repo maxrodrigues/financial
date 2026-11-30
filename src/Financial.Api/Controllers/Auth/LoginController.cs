@@ -2,22 +2,25 @@
 using Financial.Api.Requests.Auth;
 using Financial.Api.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Financial.Api.Controllers.Auth;
 
 [ApiController]
-public class LoginController(AppDBContext context, IPasswordHash passwordHash): ControllerBase
+public class LoginController(AppDBContext context, IPasswordHash passwordHash, IJwtService jwtService): ControllerBase
 {
     [HttpPost("v1/api/login")]
     public async Task<IActionResult> Login([FromBody]LoginRequest request)
     {
-        var user = context.Users.FirstOrDefault(u => u.Email == request.Username);
+        var user = await context.Users.FirstOrDefaultAsync(u => u.Email == request.Username);
         if (user == null) 
             throw new InvalidOperationException("User not found");
         
         if (! passwordHash.Verify(request.Password, user.Password))
             throw new InvalidOperationException("Password doesn't match");
+
+        var token = jwtService.GenerateToken(user.Id.ToString(),  user.Email, "Admin");
         
-        return Ok(user);
+        return Ok(new { token });
     }
 }
