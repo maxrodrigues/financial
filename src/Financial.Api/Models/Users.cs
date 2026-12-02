@@ -8,5 +8,5 @@ public class Users
     public string Password { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    public ICollection<Account> Accounts { get; set; } = [];
+    public ICollection<Account> Accounts { get; set; } = new List<Account>();
 }
