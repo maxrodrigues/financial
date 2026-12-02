@@ -10,10 +10,10 @@ public class UsersConfiguration : IEntityTypeConfiguration<Users>
     {
         builder.ToTable("users");
         builder.HasKey(p => p.Id);
-        builder.Property(p => p.Id).HasColumnName("id").IsRequired();
-        builder.Property(p => p.Name).HasColumnName("name").HasMaxLength(255).IsRequired();
-        builder.Property(p => p.Email).HasColumnName("email").HasMaxLength(255).IsRequired();
-        builder.Property(p => p.Password).HasColumnName("password").HasMaxLength(255).IsRequired();
-        builder.Property(p => p.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
+        builder.Property(p => p.Id).HasColumnName("id").HasColumnOrder(0).IsRequired();
+        builder.Property(p => p.Name).HasColumnName("name").HasColumnOrder(1).HasMaxLength(255).IsRequired();
+        builder.Property(p => p.Email).HasColumnName("email").HasColumnOrder(2).HasMaxLength(255).IsRequired();
+        builder.Property(p => p.Password).HasColumnName("password").HasColumnOrder(3).HasMaxLength(255).IsRequired();
+        builder.Property(p => p.CreatedAt).HasColumnName("created_at").HasColumnOrder(4).HasDefaultValueSql("CURRENT_TIMESTAMP").IsRequired();
     }
 }
